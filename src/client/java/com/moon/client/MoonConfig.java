@@ -21,6 +21,8 @@ final class MoonConfig {
     float keysX = 0.01f;
     float keysY = 0.02f;
     float keysScale = 1.0f;
+    boolean fps = false;
+    boolean coords = false;
 
     static void load() {
         try {

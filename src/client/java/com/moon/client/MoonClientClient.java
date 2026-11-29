@@ -19,13 +19,14 @@ public class MoonClientClient implements ClientModInitializer {
         MoonConfig.load();
 
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("moon-client", "keystrokes"), MoonKeystrokes::hud);
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("moon-client", "info"), MoonInfoHud::hud);
 
-        openKeys = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.moon-client.keystrokes",
+        openKeys = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.moon-client.mods",
                 InputConstants.KEY_RSHIFT, KeyMapping.Category.MISC));
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (openKeys.consumeClick()) {
                 if (mc.gui.screen() == null) {
-                    mc.gui.setScreen(new MoonKeysScreen(null));
+                    mc.gui.setScreen(new MoonModsScreen(null));
                 }
             }
         });
@@ -34,6 +35,8 @@ public class MoonClientClient implements ClientModInitializer {
             if (sc instanceof TitleScreen) {
                 Screens.getWidgets(sc).add(new MoonButton(w - 104, 4, 100, 20,
                         "Moon Client", MoonScreen.brand, () -> mc.gui.setScreen(new MoonScreen(sc))));
+                Screens.getWidgets(sc).add(new MoonButton(w - 104, 28, 100, 20,
+                        "Mods", null, () -> mc.gui.setScreen(new MoonModsScreen(sc))));
             }
         });
     }
